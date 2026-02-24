@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Task Tracker</title>
+    <style>
+      body { font-family: system-ui, Arial; margin: 2rem; }
+      .task { padding: 1rem; border: 1px solid #ddd; border-radius: 12px; margin-bottom: 1rem; }
+      .meta { color: #555; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Task Tracker</h1>
+    <p class="meta">Manage tasks in the <a href="/admin/">admin</a>.</p>
+
+    {% for t in tasks %}
+      <div class="task">
+        <h3>{{ t.title }}</h3>
+        {% if t.description %}<p>{{ t.description }}</p>{% endif %}
+        <p class="meta">
+          Status: {{ t.get_status_display }} |
+          Priority: {{ t.get_priority_display }} |
+          Due: {{ t.due_date|default:"-" }}
+        </p>
+      </div>
+    {% empty %}
+      <p>No tasks yet. Add some in <a href="/admin/">admin</a>.</p>
+    {% endfor %}
+  </body>
+</html>

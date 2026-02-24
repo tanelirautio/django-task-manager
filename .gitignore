@@ -1,0 +1,32 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.so
+*.log
+*.sqlite3
+db.sqlite3
+
+# Environments
+.env
+.env.*
+*.env
+env/
+venv/
+.venv/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Django static/media
+staticfiles/
+media/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
